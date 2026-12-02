@@ -1,669 +1,695 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NORY Wholesale Coffee — Toptan Kahve &amp; Operasyonel Destek</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-cream: #F4EFE6;
-      --bg-cream-alt: #EBE3D5;
-      --accent-bordo: #2B090E;
-      --accent-bordo-soft: #431118;
-      --text-ink: #2B090E;
-      --text-muted: #5A4649;
-      --text-on-bordo: #F4EFE6;
-      --text-on-bordo-muted: #DFD5C5;
-      --border-subtle: rgba(43, 9, 14, 0.16);
-      --border-on-bordo: rgba(244, 239, 230, 0.2);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NORY Wholesale Coffee — Çanakkale Toptan Kahve & Çözüm Ortaklığı</title>
+<style>
+  :root {
+    --bg: #2B090E;
+    --bg-elevated: #360D13;
+    --text: #F4EFE6;
+    --text-muted: rgba(244, 239, 230, 0.72);
+    --text-subtle: rgba(244, 239, 230, 0.5);
+    --border: rgba(244, 239, 230, 0.14);
+    --accent: #F4EFE6;
+  }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-    html {
-      scroll-behavior: smooth;
-    }
+  html {
+    scroll-behavior: smooth;
+  }
 
-    body {
-      background-color: var(--bg-cream);
-      color: var(--text-ink);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Helvetica Neue', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
 
-    h1, h2, h3, .serif {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
 
-    .container {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+  /* Navigasyon */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(43, 9, 14, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
 
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background-color: rgba(244, 239, 230, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-subtle);
-    }
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 72px;
+  }
 
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 76px;
-      gap: 20px;
-    }
+  .brand {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+  }
 
-    .brand {
-      display: flex;
-      flex-direction: column;
-      text-decoration: none;
-      color: var(--accent-bordo);
-    }
+  nav {
+    display: flex;
+    gap: 28px;
+  }
 
-    .brand-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: 0.04em;
-    }
+  nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+  }
 
-    .brand-sub {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
+  nav a:hover {
+    color: var(--text);
+  }
 
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
+  /* Genel Bölümler */
+  section {
+    padding: 112px 0;
+    border-bottom: 1px solid var(--border);
+  }
 
-    nav a {
-      text-decoration: none;
-      color: var(--text-ink);
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: opacity 0.2s ease;
-    }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+    margin-bottom: 18px;
+    display: block;
+  }
 
-    nav a:hover {
-      opacity: 0.65;
-    }
+  h1 {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    max-width: 820px;
+  }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 24px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      border-radius: 2px;
-      border: 1px solid var(--accent-bordo);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
+  h2 {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+    max-width: 720px;
+  }
 
-    .btn-primary {
-      background-color: var(--accent-bordo);
-      color: var(--text-on-bordo);
-    }
+  h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
 
-    .btn-primary:hover {
-      background-color: var(--accent-bordo-soft);
-    }
+  p.lead {
+    font-size: 19px;
+    color: var(--text-muted);
+    max-width: 680px;
+    margin-bottom: 36px;
+  }
 
-    .btn-outline {
-      background-color: transparent;
-      color: var(--accent-bordo);
-    }
+  p {
+    font-size: 16px;
+    color: var(--text-muted);
+  }
 
-    .btn-outline:hover {
-      background-color: rgba(43, 9, 14, 0.06);
-    }
+  /* Hero */
+  .hero {
+    min-height: 86vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 96px 0;
+  }
 
-    /* Hero */
-    .hero {
-      padding: 84px 0 72px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 12px;
+  }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 48px;
-      align-items: end;
-    }
+  .btn-primary {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--bg);
+    padding: 15px 30px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--accent);
+    transition: opacity 0.2s ease;
+  }
 
-    .eyebrow {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
+  .btn-primary:hover {
+    opacity: 0.9;
+  }
 
-    h1 {
-      font-size: clamp(2.6rem, 5vw, 4.1rem);
-      line-height: 1.06;
-      color: var(--accent-bordo);
-      margin-bottom: 22px;
-    }
+  .btn-secondary {
+    display: inline-block;
+    background: transparent;
+    color: var(--text);
+    padding: 15px 30px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s ease;
+  }
 
-    h1 em {
-      font-style: italic;
-      font-weight: 500;
-    }
+  .btn-secondary:hover {
+    border-color: var(--text);
+  }
 
-    .hero-desc {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      max-width: 56ch;
-      margin-bottom: 30px;
-    }
+  .hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 72px;
+    padding-top: 36px;
+    border-top: 1px solid var(--border);
+  }
 
-    .hero-actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
+  .metric-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--text-subtle);
+    margin-bottom: 6px;
+    display: block;
+  }
 
-    .editorial-note {
-      background-color: var(--bg-cream-alt);
-      border: 1px solid var(--border-subtle);
-      padding: 28px;
-      border-radius: 2px;
-    }
+  .metric-value {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
 
-    .editorial-note .serif {
-      font-size: 1.45rem;
-      line-height: 1.25;
-      color: var(--accent-bordo);
-      margin-bottom: 12px;
-    }
+  /* Grid ve Kartlar */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    margin-top: 40px;
+  }
 
-    .editorial-note p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 40px;
+  }
 
-    /* Sections */
-    section {
-      padding: 76px 0;
-    }
+  .card {
+    padding: 36px;
+    background: rgba(244, 239, 230, 0.025);
+    border: 1px solid var(--border);
+  }
 
-    .section-head {
-      margin-bottom: 42px;
-      max-width: 62ch;
-    }
+  .card-tag {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+    display: block;
+    margin-bottom: 14px;
+  }
 
-    .section-head h2 {
-      font-size: clamp(2rem, 3.6vw, 2.9rem);
-      line-height: 1.12;
-      color: var(--accent-bordo);
-      margin-bottom: 12px;
-    }
+  .spec-list {
+    list-style: none;
+    margin-top: 20px;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
 
-    .section-head p {
-      color: var(--text-muted);
-      font-size: 1rem;
-    }
+  .spec-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 14px;
+    color: var(--text-muted);
+    border-bottom: 1px solid rgba(244, 239, 230, 0.06);
+  }
 
-    /* Cards Grid */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
+  .spec-list li strong {
+    color: var(--text);
+    font-weight: 600;
+  }
 
-    .card {
-      background-color: var(--bg-cream-alt);
-      border: 1px solid var(--border-subtle);
-      padding: 28px;
-      border-radius: 2px;
-    }
+  .highlight {
+    border-left: 3px solid var(--accent);
+    padding: 8px 0 8px 24px;
+    margin-top: 44px;
+    max-width: 740px;
+  }
 
-    .card-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
+  .highlight p {
+    font-size: 18px;
+    font-style: italic;
+    color: var(--text);
+  }
 
-    .card h3 {
-      font-size: 1.55rem;
-      color: var(--accent-bordo);
-      margin-bottom: 10px;
-    }
+  /* Süreç Adımları */
+  .step-num {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text-subtle);
+    margin-bottom: 16px;
+    display: block;
+  }
 
-    .card p {
-      font-size: 0.94rem;
-      color: var(--text-muted);
-    }
+  /* Ticari Tablo */
+  .commercial-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 40px;
+    border: 1px solid var(--border);
+  }
 
-    /* Bordo Band */
-    .band-bordo {
-      background-color: var(--accent-bordo);
-      color: var(--text-on-bordo);
-    }
+  .commercial-table th,
+  .commercial-table td {
+    text-align: left;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+  }
 
-    .band-bordo .eyebrow,
-    .band-bordo .section-head p {
-      color: var(--text-on-bordo-muted);
-    }
+  .commercial-table th {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--text-subtle);
+    background: rgba(244, 239, 230, 0.03);
+  }
 
-    .band-bordo .section-head h2 {
-      color: var(--text-on-bordo);
-    }
+  .commercial-table td:first-child {
+    font-weight: 600;
+    color: var(--text);
+    width: 32%;
+  }
 
-    .bordo-card {
-      background-color: rgba(244, 239, 230, 0.05);
-      border: 1px solid var(--border-on-bordo);
-      padding: 28px;
-      border-radius: 2px;
-    }
+  /* İletişim / Talep Alanı */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 48px;
+    margin-top: 40px;
+    align-items: start;
+  }
 
-    .bordo-card h3 {
-      font-size: 1.55rem;
-      color: var(--text-on-bordo);
-      margin-bottom: 10px;
-    }
+  .contact-info-item {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
 
-    .bordo-card p {
-      font-size: 0.94rem;
-      color: var(--text-on-bordo-muted);
-    }
+  .contact-info-item span {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+    margin-bottom: 6px;
+  }
 
-    /* Contact & Lead Section */
+  .contact-info-item a,
+  .contact-info-item p {
+    font-size: 17px;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .form-box {
+    padding: 36px;
+    background: rgba(244, 239, 230, 0.03);
+    border: 1px solid var(--border);
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(43, 9, 14, 0.7);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 13px 14px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--text);
+  }
+
+  .form-submit {
+    width: 100%;
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    padding: 16px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+
+  .form-note {
+    font-size: 13px;
+    color: var(--text-subtle);
+    margin-top: 12px;
+  }
+
+  footer {
+    padding: 48px 0;
+    font-size: 13px;
+    color: var(--text-subtle);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  @media (max-width: 820px) {
+    nav { display: none; }
+    section { padding: 76px 0; }
+    h1 { font-size: 38px; }
+    h2 { font-size: 28px; }
+    .hero-metrics,
+    .grid-2,
+    .grid-3,
     .contact-grid {
-      display: grid;
-      grid-template-columns: 0.95fr 1.15fr;
-      gap: 44px;
-      align-items: start;
+      grid-template-columns: 1fr;
     }
-
-    .info-list {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
+    .card,
+    .form-box {
+      padding: 26px;
     }
-
-    .info-item {
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 16px;
+    .commercial-table th,
+    .commercial-table td {
+      padding: 14px 16px;
+      font-size: 14px;
     }
-
-    .info-label {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .info-value,
-    .info-value a {
-      font-size: 1.02rem;
-      font-weight: 600;
-      color: var(--accent-bordo);
-      text-decoration: none;
-    }
-
-    .info-value a:hover {
-      text-decoration: underline;
-    }
-
-    form {
-      background-color: var(--bg-cream-alt);
-      border: 1px solid var(--border-subtle);
-      padding: 32px;
-      border-radius: 2px;
-      display: grid;
-      gap: 18px;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--accent-bordo);
-      margin-bottom: 6px;
-    }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      padding: 12px 14px;
-      font-family: inherit;
-      font-size: 0.94rem;
-      color: var(--text-ink);
-      background-color: var(--bg-cream);
-      border: 1px solid var(--border-subtle);
-      border-radius: 2px;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: 2px solid var(--accent-bordo);
-      outline-offset: 1px;
-    }
-
-    .form-status {
-      font-size: 0.9rem;
-      color: var(--accent-bordo);
-      min-height: 22px;
-    }
-
-    /* Footer */
-    footer {
-      background-color: var(--accent-bordo);
-      color: var(--text-on-bordo-muted);
-      padding: 40px 0;
-      border-top: 1px solid var(--border-on-bordo);
-      font-size: 0.88rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a {
-      color: var(--text-on-bordo);
-      text-decoration: none;
-    }
-
-    .footer-links a:hover {
-      text-decoration: underline;
-    }
-
-    @media (max-width: 900px) {
-      .hero-grid,
-      .grid-3,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      nav {
-        gap: 16px;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .form-row {
-        grid-template-columns: 1fr;
-      }
-
-      .nav-inner {
-        height: auto;
-        padding: 16px 0;
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-  </style>
+  }
+</style>
 </head>
 <body>
+
   <header>
     <div class="container nav-inner">
-      <a class="brand" href="#">
-        <span class="brand-name">NORY</span>
-        <span class="brand-sub">Wholesale Coffee</span>
-      </a>
+      <a href="#" class="brand">NORY Wholesale</a>
       <nav>
-        <a href="#urunler">Ürün Yapısı</a>
-        <a href="#lojistik">Operasyon &amp; Lojistik</a>
-        <a href="#iletisim">İletişim</a>
-        <a class="btn btn-primary" href="#talep-formu">Toptan Teklif Al</a>
+        <a href="#urun">Ürün Yapısı</a>
+        <a href="#operasyon">Operasyon</a>
+        <a href="#destek">Yerinde Destek</a>
+        <a href="#ticari">Ticari Model</a>
+        <a href="#iletisim">Tadım & İletişim</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
+  <!-- GİRİŞ -->
+  <section class="hero">
+    <div class="container">
+      <span class="badge">NORY Wholesale Coffee — Çanakkale</span>
+      <h1>Tek harman. İki farklı servis disiplini.</h1>
+      <p class="lead">Çanakkale’deki bağımsız kafeler, restoranlar ve butik oteller için geliştirilen; hem espresso barında hem filtre demlemede yüksek tutarlılık sunan toptan kahve çözüm ortaklığı.</p>
+      <div class="hero-actions">
+        <a href="#iletisim" class="btn-primary">Numune & Tadım Planla</a>
+        <a href="#ticari" class="btn-secondary">Ticari Yapıyı İncele</a>
+      </div>
+
+      <div class="hero-metrics">
         <div>
-          <div class="eyebrow">NORY Wholesale Coffee • Kurumsal Tedarik</div>
-          <h1>Kafe ve işletmeler için <em>istikrarlı</em> toptan kahve tedariki.</h1>
-          <p class="hero-desc">
-            Günlük servis temposuna uyum sağlayan kavrum profilleri, düzenli sevkiyat planlaması ve saha desteğiyle iş ortaklarımıza sürdürülebilir operasyon sunuyoruz.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#talep-formu">Numune &amp; Fiyat Talebi</a>
-            <a class="btn btn-outline" href="#iletisim">Doğrudan İletişime Geç</a>
+          <span class="metric-label">Kavrum & Tedarik</span>
+          <span class="metric-value">Haftalık Taze Kavrum Döngüsü</span>
+        </div>
+        <div>
+          <span class="metric-label">Saha Desteği</span>
+          <span class="metric-value">Yerinde Reçete & Kalibrasyon</span>
+        </div>
+        <div>
+          <span class="metric-label">Operasyon Bölgesi</span>
+          <span class="metric-value">Çanakkale Merkez & İlçeler</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 / ÜRÜN YAPISI -->
+  <section id="urun">
+    <div class="container">
+      <span class="badge">01 / Ürün Yapısı</span>
+      <h2>Operasyonel Sadeleşme ve Profil Dengesi</h2>
+      <p class="lead">Farklı demleme istasyonları için ayrı stok ve karmaşık reçete yükünü ortadan kaldırıyoruz. Tek harman ile hem sütlü içeceklerde gövde hem sade servislerde berraklık sağlıyoruz.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="card-tag">Disiplin A — Basınçlı Ekstraksiyon</span>
+          <h3>Espresso & Süt Bazlı Servis</h3>
+          <p>Yoğun servis saatlerinde kanalizasyona dirençli, geniş tatlılık penceresine sahip ekstraksiyon karakteri. Süt ile birleştiğinde karamel ve kakao notalarını kaybetmez.</p>
+          <ul class="spec-list">
+            <li><span>Önerilen Oran</span><strong>1 : 2 – 1 : 2.2</strong></li>
+            <li><span>Akış Süresi</span><strong>27 – 31 sn</strong></li>
+            <li><span>Gövde / Asidite</span><strong>Orta-Yüksek / Dengeli</strong></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">Disiplin B — Batch & Pour-Over</span>
+          <h3>Filtre Kahve & Gün Boyu Servis</h3>
+          <p>Sabah kahvaltı servisinden akşamüstü akışına kadar termos ve batch brewer sistemlerinde burukluk yaratmayan, temiz ve dengeli içim profili.</p>
+          <ul class="spec-list">
+            <li><span>Önerilen Oran</span><strong>60 g / 1000 ml</strong></li>
+            <li><span>Su Sıcaklığı</span><strong>92 – 94 °C</strong></li>
+            <li><span>Bitiş Karakteri</span><strong>Temiz, Tatlı, Düşük Burukluk</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / OPERASYONEL TEDARİK -->
+  <section id="operasyon">
+    <div class="container">
+      <span class="badge">02 / Operasyonel Tedarik</span>
+      <h2>Stok Baskısı Yaratmayan Planlı Teslimat</h2>
+      <p class="lead">İşletmenizin haftalık tüketim hızına göre planlanan kavrum takvimi sayesinde bayatlamış stok riskini ve acil tedarik kesintilerini ortadan kaldırıyoruz.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="step-num">01 / DEGAS & TAZELİK</span>
+          <h3>Optimum Dinlendirme</h3>
+          <p>Çekirdekler kavrum sonrası gaz salınımı dengelenmiş şekilde, bara ulaştığı gün doğrudan öğütüme hazır halde teslim edilir.</p>
+        </div>
+
+        <div class="card">
+          <span class="step-num">02 / AMBALAJ</span>
+          <h3>Valfli Toptan Paketleme</h3>
+          <p>Tek yönlü valfli, ışık ve nem bariyerli endüstriyel ambalajlarla son grama kadar aroma koruması sağlanır.</p>
+        </div>
+
+        <div class="card">
+          <span class="step-num">03 / LOJİSTİK</span>
+          <h3>Düzenli Sevkiyat Akışı</h3>
+          <p>Çanakkale içi haftalık planlı teslimat günleri ve sezon yoğunluğuna göre esneyebilen sipariş hacmi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / YERİNDE DESTEK -->
+  <section id="destek">
+    <div class="container">
+      <span class="badge">03 / Yerinde Teknik Destek</span>
+      <h2>Kahveyi Bırakıp Gitmiyoruz</h2>
+      <p class="lead">En iyi kavrum bile yanlış değirmen ayarı veya su dengesiyle potansiyelini kaybeder. İşletmenizi bizzat ziyaret ederek bar akışınızı sahada kurguluyoruz.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Kurulum ve Reçete Kalibrasyonu</h3>
+          <p>Mevcut espresso makineniz, değirmen bıçak durumunuz ve su filtrasyon değerlerinize göre işletmenize özel gramaj, öğütüm ve süre reçetesi oluşturulur.</p>
+        </div>
+        <div class="card">
+          <h3>Barista Akış Eğitimi</h3>
+          <p>Vardiya değişimlerinde lezzet kaybı yaşanmaması için ekibinize dozaj kontrolü, süt tekstürü ve günlük temizlik standardı uygulamalı olarak aktarılır.</p>
+        </div>
+      </div>
+
+      <div class="highlight">
+        <p>“Bu saha desteği yüksek tonaj şartına bağlı bir teşvik değil; NORY olarak sunduğumuz kahve kalitesinin ayrılmaz bir parçasıdır.”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / TİCARİ MODEL -->
+  <section id="ticari">
+    <div class="container">
+      <span class="badge">04 / Ticari Çerçeve</span>
+      <h2>Şeffaf İş Ortaklığı Koşulları</h2>
+      <p class="lead">Uzun bağlayıcı sözleşmeler yerine, ürün tutarlılığı ve karşılıklı memnuniyet üzerine kurulu net bir tedarik modeli sunuyoruz.</p>
+
+      <table class="commercial-table">
+        <thead>
+          <tr>
+            <th>Başlık</th>
+            <th>Uygulama Standardı</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Başlangıç & Numune</td>
+            <td>Karar öncesi işletmenizde veya tadım seansında ücretsiz espresso ve filtre kalibrasyon testi.</td>
+          </tr>
+          <tr>
+            <td>Sipariş & Teslimat Döngüsü</td>
+            <td>Haftalık veya iki haftalık periyotlarla, tüketime uyumlu esnek sipariş planlaması.</td>
+          </tr>
+          <tr>
+            <td>Fiyatlandırma Yapısı</td>
+            <td>Aylık düzenli tüketim hacmine göre kademelendirilen, sürpriz kur farkı yansıtmayan sabit dönem fiyatı.</td>
+          </tr>
+          <tr>
+            <td>Periyodik Kalite Kontrol</td>
+            <td>Mevsim geçişlerinde ve yeni hasat dönemlerinde yerinde reçete güncelleme ziyareti.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 05 / İLETİŞİM & TADIM TALEBİ -->
+  <section id="iletisim" style="border-bottom: none;">
+    <div class="container">
+      <span class="badge">05 / Tadım & İletişim</span>
+      <h2>İşletmeniz İçin Tadım Planlayalım</h2>
+      <p class="lead">Mevcut kahve operasyonunuzu değerlendirmek ve NORY harmanını kendi ekipmanınızda test etmek için bize doğrudan ulaşabilirsiniz.</p>
+
+      <div class="contact-grid">
+        <div>
+          <div class="contact-info-item">
+            <span>Operasyon Merkezi</span>
+            <p>Çanakkale, Türkiye</p>
+          </div>
+          <div class="contact-info-item">
+            <span>Toptan Satış & Numune Hattı</span>
+            <a href="tel:+905000000000">+90 (5XX) XXX XX XX</a>
+          </div>
+          <div class="contact-info-item">
+            <span>E-Posta</span>
+            <a href="mailto:wholesale@norycoffee.com">wholesale@norycoffee.com</a>
+          </div>
+          <div class="contact-info-item">
+            <span>Çalışma Saatleri</span>
+            <p>Pazartesi – Cumartesi / 09:00 – 18:00</p>
           </div>
         </div>
-        <aside class="editorial-note">
-          <div class="serif">“Fincandaki tutarlılık, doğru kavrum kadar düzenli lojistik ve saha desteğinden gelir.”</div>
-          <p>
-            Yeni açılan kafelerden çok şubeli işletmelere kadar her ölçekte operasyonel ihtiyacınıza uygun tedarik akışı kurguluyoruz.
-          </p>
-        </aside>
-      </div>
-    </section>
 
-    <section id="urunler">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Ürün Yapısı</div>
-          <h2>Menü dengesini koruyan seçkin harman ve tek köken seçkisi.</h2>
-          <p>
-            Espresso bazlı klasik içeceklerden filtre demlemelere kadar farklı ekipman ve su profilleriyle uyumlu ürün ailesi.
-          </p>
-        </div>
-        <div class="grid-3">
-          <article class="card">
-            <div class="card-num">01</div>
-            <h3>Signature Espresso Harmanları</h3>
-            <p>
-              Sütlü ve sade espresso reçetelerinde yıl boyunca tat profilini koruyan, yoğun gövdeli ve dengeli kavrum seçenekleri.
-            </p>
-          </article>
-          <article class="card">
-            <div class="card-num">02</div>
-            <h3>Filtre &amp; Demleme Seçkisi</h3>
-            <p>
-              Pour-over, batch brew ve ofis/otel demlemeleri için berrak aromatik yapı sunan dönemsel ve temel çekirdekler.
-            </p>
-          </article>
-          <article class="card">
-            <div class="card-num">03</div>
-            <h3>Özel Hacim &amp; Kafe Paketleri</h3>
-            <p>
-              Aylık tüketim ritmine göre planlanan 1 kg ve kurumsal boy ambalajlarla stok yönetimi kolaylığı.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="lojistik" class="band-bordo">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Operasyonel Lojistik &amp; Saha Desteği</div>
-          <h2>Stok aksamadan ilerleyen düzenli tedarik ve bar desteği.</h2>
-          <p>
-            Kavrum takvimine entegre sipariş akışı, reçete kalibrasyonu ve ekip eğitimleriyle operasyonunuzu destekliyoruz.
-          </p>
-        </div>
-        <div class="grid-3">
-          <article class="bordo-card">
-            <h3>Planlı Sevkiyat</h3>
-            <p>
-              İşletmenizin haftalık veya aylık kahve tüketimine göre önceden planlanan düzenli gönderim takvimi.
-            </p>
-          </article>
-          <article class="bordo-card">
-            <h3>Reçete &amp; Kalibrasyon</h3>
-            <p>
-              Öğütüm ayarı, oran ve ekstraksiyon dengesinin işletmenizdeki ekipmanlara göre uyarlanması.
-            </p>
-          </article>
-          <article class="bordo-card">
-            <h3>Saha &amp; Barista Desteği</h3>
-            <p>
-              Açılış süreçlerinde ve yoğun servis dönemlerinde ekip içi standartların korunmasına yönelik pratik destek.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="iletisim">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">İletişim &amp; Toptan Başvuru</div>
-          <h2>İşletmeniz için en uygun tedarik planını birlikte oluşturalım.</h2>
-          <p>
-            Toptan fiyat listesi, numune talebi veya operasyonel görüşme için doğrudan ulaşabilir ya da formu doldurabilirsiniz.
-          </p>
-        </div>
-
-        <div class="contact-grid">
-          <div class="info-list">
-            <div class="info-item">
-              <div class="info-label">Telefon</div>
-              <div class="info-value"><a href="tel:+905424359939">0542 435 9939</a></div>
+        <div class="form-box">
+          <h3>Numune & Teklif Talebi</h3>
+          <form onsubmit="sendMail(event)">
+            <div class="form-group">
+              <label for="business">İşletme Adı</label>
+              <input type="text" id="business" required placeholder="Örn: Kafe / Otel Adı">
             </div>
-            <div class="info-item">
-              <div class="info-label">E-Posta</div>
-              <div class="info-value"><a href="mailto:info@norycoffee.com">info@norycoffee.com</a></div>
+            <div class="form-group">
+              <label for="location">Konum (İlçe / Semt)</label>
+              <input type="text" id="location" required placeholder="Örn: Çanakkale Merkez / Bozcaada / Assos">
             </div>
-            <div class="info-item">
-              <div class="info-label">Instagram</div>
-              <div class="info-value">
-                <a href="https://instagram.com/norythecafe" target="_blank" rel="noopener noreferrer">@norythecafe</a>
-              </div>
+            <div class="form-group">
+              <label for="volume">Tahmini Aylık Tüketim</label>
+              <select id="volume">
+                <option value="15-30 kg / ay">15 – 30 kg / ay</option>
+                <option value="30-60 kg / ay">30 – 60 kg / ay</option>
+                <option value="60+ kg / ay">60 kg ve üzeri / ay</option>
+                <option value="Yeni açılış">Yeni açılış — ekipman ve menü planlama</option>
+              </select>
             </div>
-            <div class="info-item">
-              <div class="info-label">Çalışma Saatleri</div>
-              <div class="info-value">Pazartesi – Cumartesi, 09:00 – 18:00</div>
+            <div class="form-group">
+              <label for="contact">Telefon veya E-Posta</label>
+              <input type="text" id="contact" required placeholder="Size ulaşabileceğimiz iletişim bilgisi">
             </div>
-          </div>
-
-          <form id="talep-formu">
-            <div class="form-row">
-              <div>
-                <label for="isim">Ad Soyad / İşletme Adı</label>
-                <input id="isim" name="isim" type="text" placeholder="Örn. NORY Kafe / Ad Soyad" required />
-              </div>
-              <div>
-                <label for="iletisim-bilgisi">Telefon veya E-Posta</label>
-                <input id="iletisim-bilgisi" name="iletisim" type="text" placeholder="05xx ... veya mail@isletme.com" required />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div>
-                <label for="hacim">Aylık Tahmini Tüketim</label>
-                <select id="hacim" name="hacim">
-                  <option value="10-25 kg">10 – 25 kg / ay</option>
-                  <option value="25-60 kg">25 – 60 kg / ay</option>
-                  <option value="60+ kg">60 kg üzeri / ay</option>
-                  <option value="Yeni Acilis">Yeni açılış / planlama aşamasında</option>
-                </select>
-              </div>
-              <div>
-                <label for="konu">Talep Türü</label>
-                <select id="konu" name="konu">
-                  <option value="Toptan Fiyat Listesi">Toptan Fiyat Listesi</option>
-                  <option value="Numune Talebi">Numune Talebi</option>
-                  <option value="Saha ve Reçete Desteği">Saha ve Reçete Desteği</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label for="not">Notlarınız</label>
-              <textarea id="not" name="not" rows="4" placeholder="Ekipmanlarınız, şube sayınız veya iletmek istediğiniz detaylar..."></textarea>
-            </div>
-
-            <button class="btn btn-primary" type="submit">Talebi E-Posta Taslağı ile Hazırla</button>
-            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+            <button type="submit" class="form-submit">E-Posta ile Talep Oluştur</button>
+            <p class="form-note">Form doğrudan cihazınızın e-posta uygulamasını hazır mesajla açar.</p>
           </form>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
   <footer>
     <div class="container footer-inner">
-      <div>NORY Wholesale Coffee • info@norycoffee.com • 0542 435 9939</div>
-      <div class="footer-links">
-        <a href="tel:+905424359939">0542 435 9939</a>
-        <a href="mailto:info@norycoffee.com">info@norycoffee.com</a>
-        <a href="https://instagram.com/norythecafe" target="_blank" rel="noopener noreferrer">@norythecafe</a>
-      </div>
+      <span>NORY Wholesale Coffee — Çanakkale</span>
+      <span>Bağımsız Kafeler ve Oteller İçin Toptan Kahve Çözümleri</span>
     </div>
   </footer>
 
   <script>
-    const form = document.getElementById('talep-formu');
-    const statusEl = document.getElementById('form-status');
-
-    form.addEventListener('submit', function (e) {
+    function sendMail(e) {
       e.preventDefault();
+      const business = document.getElementById('business').value;
+      const location = document.getElementById('location').value;
+      const volume = document.getElementById('volume').value;
+      const contact = document.getElementById('contact').value;
 
-      const isim = document.getElementById('isim').value.trim();
-      const iletisim = document.getElementById('iletisim-bilgisi').value.trim();
-      const hacim = document.getElementById('hacim').value;
-      const konu = document.getElementById('konu').value;
-      const not = document.getElementById('not').value.trim();
-
-      const subject = encodeURIComponent(`NORY Toptan Talep: ${konu} - ${isim}`);
+      const subject = encodeURIComponent('NORY Wholesale Tadım & Teklif Talebi — ' + business);
       const body = encodeURIComponent(
-        `İşletme / İsim: ${isim}\n` +
-        `İletişim: ${iletisim}\n` +
-        `Aylık Tahmini Tüketim: ${hacim}\n` +
-        `Talep Türü: ${konu}\n\n` +
-        `Notlar:\n${not || '-'}`
+        'İşletme Adı: ' + business + '\n' +
+        'Konum: ' + location + '\n' +
+        'Tahmini Aylık Tüketim: ' + volume + '\n' +
+        'İletişim Bilgisi: ' + contact + '\n\n' +
+        'Tadım ve toptan tedarik koşulları hakkında görüşmek istiyoruz.'
       );
-
-      statusEl.textContent = 'E-posta istemciniz açılıyor; doğrudan info@norycoffee.com adresine veya 0542 435 9939 numarasına da ulaşabilirsiniz.';
-      window.location.href = `mailto:info@norycoffee.com?subject=${subject}&body=${body}`;
-    });
+      window.location.href = 'mailto:wholesale@norycoffee.com?subject=' + subject + '&body=' + body;
+    }
   </script>
+
 </body>
 </html>
